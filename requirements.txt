@@ -1,0 +1,12 @@
+# Versions this was developed and trained with (CUDA 11.8, Python 3.10).
+# Install torch from the index matching your CUDA build.
+torch==2.4.1
+numpy==1.26.4          # monai 1.3 is not numpy-2 clean
+monai==1.3.2
+nibabel==5.4.2
+einops==0.8.2          # monai pulls this in lazily for swin_unetr's proj_out
+timm==1.0.11           # trunc_normal_ only
+pandas==2.3.3
+scikit-learn==1.7.2
+SimpleITK==2.5.5       # preprocessing: N4 bias-field correction
+wandb==0.27.2          # pretraining logging; WANDB_MODE=offline works

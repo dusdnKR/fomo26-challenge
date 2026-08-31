@@ -1,0 +1,44 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.11.0-cuda12.6-cudnn9-runtime
+
+%labels
+    Author FOMO26 @TRACK@ — @TASK@
+    Version v1.0.0
+
+%environment
+    export PYTHONUNBUFFERED=1
+    export LC_ALL=C.UTF-8
+    # The grader gives 120 s and 32 CPUs per case; unbounded intra-op threads on
+    # a shared node cost more in contention than they buy in speed.
+    export OMP_NUM_THREADS=8
+
+%files
+    ./predict.py /app/predict.py
+    ./fomo_infer.py /app/fomo_infer.py
+    ./swin_unetr.py /app/swin_unetr.py
+    ./manifest.json /app/manifest.json
+    ./encoder.pth /app/encoder.pth
+    ./requirements.txt /app/requirements.txt
+@HEADFILE@
+
+%post
+    mkdir -p /input /output /app
+    # --break-system-packages: the base image is Debian with Python 3.12, which
+    # marks the system interpreter externally-managed (PEP 668), so pip refuses
+    # outright -- "error: externally-managed-environment", build dies in %post.
+    # In a single-purpose container the system interpreter IS the application
+    # environment, so there is no OS Python to protect; a venv would only add a
+    # path for predict.py to get wrong.
+    pip install --no-cache-dir --break-system-packages -U pip
+    pip install --no-cache-dir --break-system-packages -r /app/requirements.txt
+    chmod +x /app/predict.py
+
+%runscript
+    exec python /app/predict.py "$@"
+
+%help
+    FOMO26 @TRACK@ submission for @TASK@.
+
+    The grader runs `python /app/predict.py <args>` inside an instance with
+    /input read-only and /output writable. Task arguments follow
+    container-validator/container_validator/tasks.py.
