@@ -134,10 +134,6 @@ Produces `encoder.pth`, `task{1,3,5}_ft.pth`, `task{2,4}_seg.pth` and
 they need no finetuned artefact.
 
 ### Containers
-Tasks 6 and 7 are embedding tasks and ship the raw encoder, so
-they need no finetuned artefact.
-
-## 4. Containers
 
 Six containers per track — `task1`…`task5` and a combined `task6_and_7` — all
 carrying the same `encoder.pth`.
