@@ -1,10 +1,24 @@
-# FOMO26 — Multi-task SSL pretraining of a 3D SwinUNETR encoder
+<div align="center">
 
-Submission code for the MICCAI 2026 FOMO26 challenge, covering both tracks.
+# FOMO26 Challenge — Method Track & Open Track Submission
 
-A single SwinUNETR (SwinViT) encoder is pretrained on brain MRI with a set of
-multi-task self-supervised pretexts, then finetuned once per downstream task and
-shipped as one Apptainer container per challenge queue.
+**Multi-task SSL pretraining of a 3D SwinUNETR encoder**
+
+[![FOMO26 · MICCAI 2026](https://img.shields.io/badge/FOMO26-MICCAI%202026-0A66C2?style=flat-square)](https://fomo26.github.io/)&nbsp;
+[![Dataset](https://img.shields.io/badge/Dataset-FOMO300K-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/FOMO-MRI/FOMO300K)&nbsp;
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.4-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)&nbsp;
+[![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)&nbsp;
+[![License](https://img.shields.io/badge/License-Apache_2.0-green?style=flat-square)](LICENSE)
+
+</div>
+
+---
+
+## Overview
+
+Submission code for the [FOMO26 challenge](https://fomo26.github.io/) at MICCAI 2026, covering both the Method and Open tracks. A single SwinUNETR (SwinViT) encoder is pretrained on the [FOMO300K](https://huggingface.co/datasets/FOMO-MRI/FOMO300K) brain MRI dataset with a set of multi-task self-supervised pretexts, then finetuned once per downstream task and shipped as one Apptainer container per challenge queue.
+
+## Method
 
 | | Methods track | Open track |
 |---|---|---|
@@ -18,7 +32,7 @@ shipped as one Apptainer container per challenge queue.
 Encoder: `embed_dim=48`, `depths=[2,2,18,2]`, `num_heads=[3,6,12,24]`,
 patch 2, window 7, `in_chans=1` — 350 tensors, 18.4M parameters.
 
-## Layout
+## Repository layout
 
 ```
 preprocessing/   FOMO300K -> training-ready volumes, and the QC pass list
@@ -30,7 +44,9 @@ scripts/         per-track invocations, with the submitted hyperparameters
   open_track/    pretrain.sh  finetune.sh  build.sh
 ```
 
-## Install
+## Getting started
+
+### Installation
 
 ```bash
 conda create -n fomo26 python=3.10 && conda activate fomo26
@@ -40,12 +56,11 @@ pip install -r requirements.txt
 Preprocessing additionally needs FreeSurfer's `mri_synthstrip` on `PATH`, and
 container builds need `apptainer`.
 
-## 1. Preprocessing
+### Preprocessing
 
 Each sequence of each session becomes its own single-channel training sample:
 unzip → N4 bias-field correction → SynthStrip skull-stripping. Only
-brain-extracted images are produced, which is what keeps this inside the
-Methods-track preprocessing rules.
+brain-extracted images are produced.
 
 ```bash
 python preprocessing/preprocess_fomo300k.py \
@@ -79,7 +94,7 @@ python preprocessing/build_open_track_root.py \
     --out         /data/fomo300k_open --shard 0/8
 ```
 
-## 2. Pretraining
+### Pretraining
 
 ```bash
 # Methods track
@@ -97,7 +112,7 @@ Writes `checkpoint0019.pth` (epoch 20 of 20) — the submitted checkpoint — pl
 resumable `checkpoint.pth` and `log.txt`. Both scripts are thin wrappers around
 `pretraining/main.py`; run it with `--help` for the full argument list.
 
-## 3. Finetuning
+### Finetuning
 
 Trains all five task heads on all of their data and writes everything a
 container needs. Tasks 1/3/5 are finetuned end to end (encoder LR 1e-5, head LR
@@ -115,7 +130,7 @@ Produces `encoder.pth`, `task{1,3,5}_ft.pth`, `task{2,4}_seg.pth` and
 `manifest.json`. Tasks 6 and 7 are embedding tasks and ship the raw encoder, so
 they need no finetuned artefact.
 
-## 4. Containers
+### Containers
 
 Six containers per track — `task1`…`task5` and a combined `task6_and_7` — all
 carrying the same `encoder.pth`.
