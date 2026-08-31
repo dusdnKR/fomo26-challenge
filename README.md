@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>
-FOMO26 Challenge —<br>
+FOMO26 Challenge<br>
 Method Track & Open Track Submission
 </h1>
 
