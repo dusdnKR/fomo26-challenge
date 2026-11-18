@@ -1,11 +1,8 @@
 <div align="center">
 
-<h1>
-FOMO26 Challenge<br>
-Method Track & Open Track Submission
-</h1>
+# FOMO26 Challenge
 
-**Multi-task SSL pretraining of a 3D SwinUNETR encoder**
+**Method Track & Open Track submission: multi-task SSL pretraining of a 3D SwinUNETR encoder**
 
 [![FOMO26 · MICCAI 2026](https://img.shields.io/badge/FOMO26-MICCAI%202026-0A66C2?style=flat-square)](https://fomo26.github.io/)&nbsp;
 [![Press](https://img.shields.io/badge/Press-KHU%20News-8B0029?style=flat-square)](https://news.khu.ac.kr/news_kor/user/webzine/gType.do?wcId=4300)&nbsp;
@@ -20,7 +17,13 @@ Method Track & Open Track Submission
 
 ## Overview
 
-Submission code for the [FOMO26 challenge](https://fomo26.github.io/) at MICCAI 2026, covering both the Method and Open tracks. A single SwinUNETR (SwinViT) encoder is pretrained on the [FOMO300K](https://huggingface.co/datasets/FOMO-MRI/FOMO300K) brain MRI dataset with a set of multi-task self-supervised pretexts, then finetuned once per downstream task and shipped as one Apptainer container per challenge queue.
+The [FOMO26 challenge](https://fomo26.github.io/) asks for a single brain MRI foundation model that transfers to many clinical tasks at once: the same pretrained encoder is evaluated on classification, segmentation and regression, on representation quality, and on fairness across demographic groups and acquisition conditions.
+
+This repository is the MICCAI 2026 submission for both the Method and Open tracks. A single SwinUNETR (SwinViT) encoder is pretrained on the [FOMO300K](https://huggingface.co/datasets/FOMO-MRI/FOMO300K) brain MRI dataset with a set of multi-task self-supervised pretexts, then finetuned once per downstream task and shipped as one Apptainer container per challenge queue.
+
+## Paper
+
+Paper in preparation.
 
 ## Method
 
@@ -157,11 +160,17 @@ The grader runs `python /app/predict.py <args>` with `/input` read-only and
 - Segmentation finetuning uses SwinUNETR's default `depths=(2,2,2,2)` rather
   than the pretraining depths `(2,2,18,2)`; pass `--seg-depths 2,2,18,2` to
   transfer the deeper stage-3 blocks instead.
-- `pretraining/swin_unetr.py` is MONAI's SwinUNETR implementation (Apache-2.0);
-  `pretraining/utils.py` is derived from DINO/DETR (Apache-2.0).
+
+## Acknowledgment
+
+`pretraining/swin_unetr.py` is [MONAI](https://github.com/Project-MONAI/MONAI)'s SwinUNETR implementation, and `pretraining/utils.py` is derived from [DINO](https://github.com/facebookresearch/dino) / [DETR](https://github.com/facebookresearch/detr).
 
 ## License
 
 Apache-2.0. Two files are derived from Apache-2.0 upstreams and keep their
 notices: `pretraining/swin_unetr.py` (MONAI) and `pretraining/utils.py`
 (DINO / DETR).
+
+## Citation
+
+The challenge paper is in preparation; a BibTeX entry will be added once it is published.
