@@ -8,6 +8,7 @@ Method Track & Open Track Submission
 **Multi-task SSL pretraining of a 3D SwinUNETR encoder**
 
 [![FOMO26 · MICCAI 2026](https://img.shields.io/badge/FOMO26-MICCAI%202026-0A66C2?style=flat-square)](https://fomo26.github.io/)&nbsp;
+[![Press](https://img.shields.io/badge/Press-KHU%20News-8B0029?style=flat-square)](https://news.khu.ac.kr/news_kor/user/webzine/gType.do?wcId=4300)&nbsp;
 [![Dataset](https://img.shields.io/badge/Dataset-FOMO300K-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/FOMO-MRI/FOMO300K)&nbsp;
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.4-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)&nbsp;
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)&nbsp;
