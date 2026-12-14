@@ -27,14 +27,47 @@ Paper in preparation.
 
 ## Method
 
-| | Methods track | Open track |
-|---|---|---|
-| Pretraining data | FOMO300K, T1w + T2w | FOMO300K T1w + T2w with atlas / morphometry targets |
-| Pretexts | `rot loc age contrastive modality` | `rot loc contrastive atlas feat texture age` |
-| Loss weighting | fixed (all 1.0, atlas 0.2) | uncertainty (Kendall) |
-| Extra objective | — | ADReg EMA-teacher distillation + VICReg |
-| Augmentation | intensity only | intensity only |
-| Schedule | 20 epochs, 4×A100, batch 2/GPU, seed 42 | same |
+<table width="100%">
+<thead>
+<tr>
+<th></th>
+<th width="5000">Methods track</th>
+<th width="5000">Open track</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pretraining&nbsp;data</td>
+<td>FOMO300K, T1w + T2w</td>
+<td>FOMO300K T1w + T2w with atlas / morphometry targets</td>
+</tr>
+<tr>
+<td>Pretexts</td>
+<td><code>rot loc age contrastive modality</code></td>
+<td><code>rot loc contrastive atlas feat texture age</code></td>
+</tr>
+<tr>
+<td>Loss&nbsp;weighting</td>
+<td>fixed (all 1.0, atlas 0.2)</td>
+<td>uncertainty (Kendall)</td>
+</tr>
+<tr>
+<td>Extra&nbsp;objective</td>
+<td>—</td>
+<td>ADReg EMA-teacher distillation + VICReg</td>
+</tr>
+<tr>
+<td>Augmentation</td>
+<td>intensity only</td>
+<td>intensity only</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>20 epochs, 4×A100, batch 2/GPU, seed 42</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
 
 Encoder: `embed_dim=48`, `depths=[2,2,18,2]`, `num_heads=[3,6,12,24]`,
 patch 2, window 7, `in_chans=1` — 350 tensors, 18.4M parameters.
